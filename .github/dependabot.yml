@@ -1,0 +1,58 @@
+version: 2
+
+# Dependency scanning + automated upgrades. Replaces Snyk. Weekly (Mon 10:00
+# IST), grouped, capped at 5 open PRs per ecosystem so updates cannot flood the
+# queue. Security updates (Dependabot alerts) are enabled in repo settings.
+#
+# This repo is the PUBLIC SwiftPM distribution shell for the Bolt iOS SDK:
+# Package.swift declares a single binaryTarget (prebuilt XCFramework) and no
+# package dependencies, so there is no Package.resolved today. The `swift`
+# entry below is therefore a no-op until a source dependency is added; it is
+# kept so the day one is, Dependabot picks it up without a config change.
+# No Podfile.lock / Gemfile.lock exist, so cocoapods / bundler are not listed.
+
+updates:
+  # ---------------------------------------------------------------------------
+  # Swift Package Manager — Package.swift at the repo root.
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "swift"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      swift:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # ---------------------------------------------------------------------------
+  # GitHub Actions — scans .github/workflows for action version bumps.
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "chore(actions)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
